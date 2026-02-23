@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Storage</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar bg-white border-bottom px-4 py-2">
+    <span class="navbar-brand fw-semibold fs-5">
+        Student Records
+    </span>
+    <a href="/dashboard" class="btn btn-outline-secondary btn-sm">Back</a>
+</nav>
+
+<div class="page-container">
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center storage-card">
+                <div class="icon-box-lg bg-success text-white mx-auto mb-3">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <h5>Register Student</h5>
+                <p class="text-muted">
+                    Capture and store a student’s face image
+                </p>
+                <a href="/create_id" class="btn btn-success mt-auto">
+                    Register
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center storage-card">
+                <div class="icon-box-lg bg-primary text-white mx-auto mb-3">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <h5>Registered Students</h5>
+                <p class="text-muted">
+                    View, search, or remove registered students
+                </p>
+                <a href="/students" class="btn btn-primary mt-auto">
+                    View Students
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center storage-card">
+                <div class="icon-box-lg bg-warning text-white mx-auto mb-3">
+                    <i class="bi bi-clipboard-data-fill"></i>
+                </div>
+                <h5>Attendance Reports</h5>
+                <p class="text-muted">
+                    View student-wise attendance history
+                </p>
+                <a href="/report" class="btn btn-warning mt-auto">
+                    View Reports
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

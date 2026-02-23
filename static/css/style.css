@@ -1,0 +1,213 @@
+/* ===============================
+   GLOBAL THEME VARIABLES
+   =============================== */
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #f59e0b;
+}
+
+/* ===============================
+   BASE RESET
+   =============================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text-main);
+    font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* ===============================
+   TYPOGRAPHY
+   =============================== */
+h1, h2, h3, h4, h5 {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.75rem;
+}
+
+p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+/* ===============================
+   LAYOUT HELPERS
+   =============================== */
+.page-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 2rem 1rem;
+}
+
+.center-box {
+    max-width: 420px;
+    margin: auto;
+}
+
+/* ===============================
+   CARDS
+   =============================== */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    box-shadow:
+        0 3px 20px rgba(0, 0, 0, 0.911),
+        0 80px 24px rgba(0,0,0,0.06);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+}
+
+/* ===============================
+   FORMS
+   =============================== */
+.form-control {
+    border-radius: 10px;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border);
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* ===============================
+   BUTTONS
+   =============================== */
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+    padding: 0.6rem 1rem;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-success {
+    background-color: var(--success);
+    border-color: var(--success);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    border-color: var(--danger);
+}
+
+.btn-warning {
+    background-color: var(--warning);
+    border-color: var(--warning);
+    color: #111;
+}
+
+/* ===============================
+   TABLES
+   =============================== */
+.table {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+    color: #334155;
+    border-bottom: 1px solid var(--border);
+}
+
+.table td {
+    vertical-align: middle;
+    border-top: 1px solid var(--border);
+}
+
+/* ===============================
+   VIDEO / CAMERA
+   =============================== */
+video {
+    width: 100%;
+    max-width: 520px;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.15);
+    background-color: #000;
+}
+
+/* ===============================
+   ATTENDANCE RESULT BADGE
+   =============================== */
+#result {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+#result.success {
+    color: var(--success);
+}
+
+#result.error {
+    color: var(--danger);
+}
+
+/* ===============================
+   LIST GROUPS
+   =============================== */
+.list-group-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+}
+
+.list-group-item a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.list-group-item a:hover {
+    color: var(--primary);
+}
+
+/* ===============================
+   DASHBOARD BUTTON GRID
+   =============================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+/* ===============================
+   FOOTER (OPTIONAL)
+   =============================== */
+.footer {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 3rem;
+}

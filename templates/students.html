@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Students</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar bg-white border-bottom px-4 py-2">
+    <span class="navbar-brand fw-semibold">Registered Students</span>
+    <a href="/storage" class="btn btn-outline-secondary btn-sm">Back</a>
+</nav>
+
+<div class="page-container">
+
+    {% if files|length == 0 %}
+        <div class="alert alert-info text-center">
+            No students registered yet.<br>
+            Please register a student to get started.
+        </div>
+    {% else %}
+
+    <div class="mb-3">
+        <input
+            type="text"
+            id="searchInput"
+            class="form-control"
+            placeholder="Search by name or roll number..."
+            onkeyup="filterStudents()"
+        >
+    </div>
+
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll</th>
+                <th class="text-end">Action</th>
+            </tr>
+        </thead>
+        <tbody id="studentTable">
+            {% for f in files %}
+            {% set p = f.replace('.jpg','').split('_') %}
+            <tr>
+                <td>{{ p[0] }}</td>
+                <td>{{ p[1] }}</td>
+                <td class="text-end">
+                    <button
+                        class="btn btn-outline-danger btn-sm"
+                        onclick="openDeleteModal('{{ f }}','{{ p[0] }}','{{ p[1] }}')"
+                    >
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% endif %}
+</div>
+
+<!-- Delete modal (unchanged UI) -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    Confirm Deletion
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this student?</p>
+                <div class="border rounded p-2 bg-light">
+                    <strong>Name:</strong> <span id="delName"></span><br>
+                    <strong>Roll:</strong> <span id="delRoll"></span>
+                </div>
+                <p class="text-muted mt-2 mb-0">
+                    This will permanently remove all attendance records.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <a id="confirmDeleteBtn" class="btn btn-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function filterStudents() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    document.querySelectorAll("#studentTable tr").forEach(row => {
+        const name = row.cells[0].innerText.toLowerCase();
+        const roll = row.cells[1].innerText.toLowerCase();
+        row.style.display = (name.includes(input) || roll.includes(input)) ? "" : "none";
+    });
+}
+
+function openDeleteModal(file, name, roll) {
+    document.getElementById("delName").innerText = name;
+    document.getElementById("delRoll").innerText = roll;
+    document.getElementById("confirmDeleteBtn").href = `/delete/${file}`;
+    new bootstrap.Modal(document.getElementById("deleteModal")).show();
+}
+</script>
+
+</body>
+</html>

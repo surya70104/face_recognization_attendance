@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance History</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar bg-white border-bottom px-4">
+    <span class="navbar-brand fw-semibold">Attendance History</span>
+    <a href="/dashboard" class="btn btn-outline-secondary btn-sm">Back</a>
+</nav>
+
+<div class="page-container">
+
+    {% if students|length == 0 %}
+        <div class="alert alert-info text-center">
+            No students available.<br>
+            Attendance reports will appear once students are registered.
+        </div>
+    {% else %}
+
+    <ul class="list-group">
+        {% for s in students %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ s[0] }} (Roll {{ s[1] }})</span>
+            <button
+                class="btn btn-sm btn-primary"
+                onclick="loadReport('{{ s[0] }}','{{ s[1] }}')"
+            >
+                View Attendance
+            </button>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div id="reportResult" class="mt-4"></div>
+
+    {% endif %}
+</div>
+
+<script>
+function loadReport(name, roll) {
+    fetch(`/report/${name}/${roll}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.length === 0) {
+                document.getElementById("reportResult").innerHTML =
+                    `<div class="alert alert-warning">
+                        No attendance records found for this student.
+                    </div>`;
+                return;
+            }
+
+            let html = `<h5>${name} (Roll ${roll})</h5><ul class="list-group mt-2">`;
+            data.forEach(d => {
+                html += `<li class="list-group-item">${d}</li>`;
+            });
+            html += "</ul>";
+            document.getElementById("reportResult").innerHTML = html;
+        });
+}
+</script>
+
+</body>
+</html>
